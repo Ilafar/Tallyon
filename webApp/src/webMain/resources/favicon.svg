@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="tallyonBar" x1="25%" y1="43%" x2="75%" y2="23%">
+      <stop offset="0%" stop-color="#41D9A1"/>
+      <stop offset="50%" stop-color="#46D3CC"/>
+      <stop offset="100%" stop-color="#46D2F5"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="#0C1216"/>
+  <polygon points="146.18,165.94 382.82,117.86 365.82,170.65 128.26,219.70" fill="url(#tallyonBar)"/>
+  <polygon points="230.09,217.80 280.99,207.46 280.99,363.98 230.09,393.22" fill="#DAE4EC"/>
+  <polygon points="280.99,344.17 280.99,363.98 230.09,393.22" fill="#4CD1F4"/>
+</svg>
