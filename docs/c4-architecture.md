@@ -26,34 +26,36 @@ flowchart LR
 Tallyon-un platforma host tətbiqlərini, paylaşılan KMP nüvəsini (`:shared`) və lokal SQLite verilənlər bazasını göstərir.
 
 ```mermaid
-flowchart TD
-    user["İstifadəçi\n(Oyun Aparıcısı)"]
+flowchart LR
+    user["İstifadəçi<br/>(Oyun aparıcısı)"]
 
-    subgraph hosts["Platforma Giriş Konteynerləri"]
-        android["androidApp\n(Android APK — Kotlin)\nTallyonApp + MainActivity"]
-        ios["iosApp\n(iOS App — SwiftUI)\niOSApp.swift + ContentView.swift"]
-        desktop["desktopApp\n(JVM Desktop — Compose)\nmain.kt Window host"]
+    subgraph hosts["Platforma host tətbiqləri"]
+        direction LR
+        android["androidApp<br/>Android tətbiqi — Kotlin<br/>TallyonApp və MainActivity"]
+        ios["iosApp<br/>iOS host — SwiftUI<br/>ContentView və Shared.framework"]
+        desktop["desktopApp<br/>Desktop tətbiqi — JVM / Compose<br/>main.kt və Window"]
     end
 
-    subgraph shared[":shared Paylaşılan KMP Nüvəsi"]
-        ui["Compose Multiplatform UI\n(Material 1 Theme + MVI Ekranlar)\nMatch, Leaderboard, AddPlayer, History"]
-        domain["Domain və UseCase Qatı\n(Saf Kotlin)\nOyun dövrü, validasiya, sıralama"]
-        data["Data və Repository Qatı\n(Room DAO + SafeCall + Napier)\nTip-təhlükəsiz DB əməliyyatları"]
+    subgraph shared[":shared — Paylaşılan KMP kod bazası"]
+        direction LR
+        ui["Presentation<br/>Compose UI və MVI ViewModel-lər<br/>Match, Add Player, Leaderboard, History"]
+        domain["Domain<br/>UseCase-lər və biznes qaydaları<br/>Oyun prosesi, validasiya və sıralama"]
+        data["Data<br/>Repository implementasiyaları və DAO-lar<br/>Room KMP, SafeCall və Napier"]
     end
 
-    db[("Lokal SQLite Bazası\n(app_database.db — Room KMP)\nplayers, active_game,\nactive_match_players, match_history")]
+    db[("Lokal SQLite bazası<br/>app_database.db<br/>players · active_game · active_match_players · match_history")]
 
     user --> android
     user --> ios
     user --> desktop
 
-    android -->|"setContent { App() }"| ui
-    ios -->|"Shared.framework\nMainViewController()"| ui
+    android -->|"App() çağırışı"| ui
+    ios -->|"Shared.framework / MainViewController()"| ui
     desktop -->|"Window { App() }"| ui
 
-    ui -->|"Event / StateFlow"| domain
-    domain -->|"Repository / Gateway"| data
-    data -->|"BundledSQLiteDriver\nSQL & Reactive Flow"| db
+    ui -->|"ViewModel-lər UseCase-ləri çağırır"| domain
+    domain -->|"Repository interfeysləri vasitəsilə"| data
+    data -->|"Room DAO-ları və SQLite driver"| db
 ```
 
 ---
