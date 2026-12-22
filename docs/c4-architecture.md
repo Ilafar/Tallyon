@@ -9,13 +9,14 @@ Bu sənəd **C4 modeli** üzrə **Tallyon** sisteminin **Səviyyə 1 (Kontekst)*
 Sistemin kənar istifadəçilərlə və əməliyyat sistemi mühiti ilə əlaqəsini göstərir. Tallyon tam oflayn-first (offline-first) lokal tətbiqdir və işləmək üçün xarici server tələb etmir.
 
 ```mermaid
-flowchart TD
-    user["Oyun Aparıcısı / Oyunçular\n(İstifadəçi)\nOyunçuları idarə edir, canlı matçda xal qeyd edir,\nliderlik cədvəlinə və tarixçəyə baxır"]
-    tallyon["Tallyon Tətbiqi\n(Kotlin Multiplatform + Compose)\nCanlı matç idarəetməsi, raund kilidləmə,\nreytinq və oyun tarixçəsi sistemi"]
-    os["Cihazın Əməliyyat Sistemi\n(Android / iOS / Windows / macOS / Linux)\nFayl sistemi, sistem teması (İşıqlı/Qaranlıq),\nSQLite lokal saxlanc"]
+flowchart LR
+    user["Oyun aparıcısı<br/>(Əsas istifadəçi)<br/>Oyunçuları idarə edir, matç başladır, xalları və raundları yeniləyir"]
+    tallyon["Tallyon tətbiqi<br/>Kotlin Multiplatform + Compose Multiplatform<br/>Oyunçu idarəetməsi, aktiv matç, xal və raundlar, reytinq və tarixçə"]
+    os["Cihazın əməliyyat sistemi<br/>Android, iOS, Windows, macOS və ya Linux<br/>Platforma API-ləri, fayl sistemi və sistem teması"]
 
-    user -->|"Oyunçu əlavə edir, xal dəyişir,\nraund kilidləyir, nəticələrə baxır"| tallyon
-    tallyon -->|"Lokal məlumatları saxlayır/oxuyur\nvə sistem temasını izləyir"| os
+    user -->|"Oyunçuları və matçı idarə edir"| tallyon
+    tallyon -->|"Platforma və lokal fayl imkanlarından istifadə edir"| os
+    os -->|"Sistem temasını və platforma imkanlarını təqdim edir"| tallyon
 ```
 
 ---
