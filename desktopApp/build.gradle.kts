@@ -23,11 +23,13 @@ compose.desktop {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
             packageName = "Tallyon"
             packageVersion = "1.0.0"
+            includeAllModules = true
 
             windows {
                 iconFile.set(project.file("src/main/resources/icons/app_icon.ico"))
             }
             macOS {
+                bundleID = "com.tallyon.app"
                 iconFile.set(project.file("src/main/resources/icons/app_icon.icns"))
             }
             linux {
